@@ -29,7 +29,11 @@ export function createServer(expected=hash){
     if(u.pathname==='/catalog')return send(200,catalog,'application/json')
     const path=u.searchParams.get('path')
     if(u.pathname!=='/novel'||!paths.has(path)||!path.startsWith('/shadow-slave/'))return send(404)
-    const r=await fetch('https://novelfull.com'+path,{redirect:'error',signal:AbortSignal.timeout(15000)})
+    const r=await fetch('https://novelfull.com'+path,{
+     headers:{Accept:'text/html,application/xhtml+xml','Accept-Language':'en'},
+     redirect:'manual',signal:AbortSignal.timeout(15000)
+    }).catch(err=>{console.warn('Chapter network',err.cause?.code||err.name);throw err})
+    console.log('Chapter HTTP',r.status)
     if(!r.ok)return send(502)
     const html=await r.text()
     return html.includes('chapter-content')?send(200,html):send(502)

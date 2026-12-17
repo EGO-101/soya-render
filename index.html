@@ -446,7 +446,20 @@ async function readChapter(resume=null){
  info.textContent=title+' · Tayyor'
  $('play').scrollIntoView({block:'center',behavior:'smooth'})
  }catch{if(ticket===seq){info.textContent='NovelFull javob bermadi. Matnni qo‘lda joylashingiz mumkin. '
- const link=document.createElement('a');link.href='https://novelfull.com'+path;link.target='_blank';link.rel='noopener';link.textContent='Bobni NovelFull’da ochish ↗';info.append(link)}}
+ const link=document.createElement('a');link.href='https://novelfull.com'+path;link.target='_blank';link.rel='noopener';link.textContent='Bobni NovelFull’da ochish ↗';info.append(link)
+ const paste=document.createElement('textarea')
+ paste.placeholder='Shu bobning inglizcha matnini bu yerga joylang…'
+ const use=document.createElement('button')
+ use.textContent='Bobni saqlash va tinglash'
+ use.onclick=()=>{
+  if(ticket!==seq||!paste.value.trim())return
+  $('src').value=paste.value.trim();$('lang').value='en';reset()
+  localStorage.current=path;localStorage.page=pg
+  offset=resume?.offset||0;save();record();info.textContent=title+' · Tayyor'
+  $('play').scrollIntoView({block:'center'});start()
+ }
+ info.append(paste,use)
+ }}
 }
 pages.onchange=()=>list(+pages.value)
 chap.onchange=()=>{num.value='';readChapter()}

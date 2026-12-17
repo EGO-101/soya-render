@@ -1,0 +1,541 @@
+<!doctype html><html lang="uz"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Soya • Shadow Slave</title>
+<style>
+*{box-sizing:border-box}body{background:#0c0d13;color:#f6f4ff;font:16px system-ui;margin:auto;width:min(92%,860px);padding-bottom:40px}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{height:78px}strong{font-size:21px;letter-spacing:3px}i{color:#be9aff}small,#statusline{color:#bbb9cc;font-size:14px}section{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(115deg,#201b36,#564577);padding:42px 5%;isolation:isolate}svg{position:absolute;right:0;top:0;height:100%;z-index:-1}h1{font:normal clamp(36px,7vw,64px) Georgia;margin:9px 0;letter-spacing:-2px}section small{letter-spacing:3px;color:#d7c1ff;font-size:12px}article{margin:22px 0;background:#161720;border:1px solid #292a38;border-radius:18px;padding:clamp(14px,3vw,26px)}button,select,input,textarea{color:inherit;background:#232430;border:1px solid #343546;border-radius:10px;padding:11px 15px;font:inherit}button,select{cursor:pointer;font-size:14px}button:hover,select:hover{border-color:#ba9aff}textarea,input{width:100%;background:#101119;margin:16px 0;line-height:1.65}textarea{height:190px;resize:vertical}button.on,#play{background:#c3a6ff;color:#171029;font-weight:650}#play{padding:14px 30px;font-size:16px}#statusline{margin:16px 0;line-height:1.6}footer{justify-content:center;margin-top:16px}progress{width:100%;accent-color:#bd9cff;height:7px}button:disabled{opacity:.55}#result{white-space:pre-wrap;font:20px/1.75 Georgia;color:#e6def6}summary{cursor:pointer}details{margin-top:20px}a{color:#cbb2ff}@media(max-width:580px){svg{right:-55px;opacity:.68}section{padding:32px 4%;text-shadow:0 2px 10px #000}button,select{padding:10px}#play{padding:13px}header{height:62px}}
+</style>
+<header><strong><i>◖ııı◗</i> SOYA</strong><small>O‘zbekcha audiokitob</small></header>
+<section><svg viewBox="0 0 560 220"><defs><radialGradient id="g"><stop stop-color="#fff"/><stop offset=".42" stop-color="#ffe3c6"/><stop offset=".5" stop-color="#de9aeb"/><stop offset="1" stop-color="#aa73ff" stop-opacity="0"/></radialGradient></defs><circle cx="393" cy="95" r="120" fill="url(#g)"/><circle cx="395" cy="92" r="54" fill="#19152c"/><path fill="#473667" d="M0 220L202 165 268 118 282 135 301 129 350 162 422 151 505 94 560 136V220"/><path fill="#2a2249" d="M0 220L224 179 264 153 287 161 308 152 370 190 457 144 470 150 560 80V220"/><path fill="#131321" d="M0 220L253 193 283 197 348 171 384 166 421 178 455 171 560 122V220M355 173L372 138Q366 122 379 119Q390 119 388 135L401 172 382 166Z"/></svg>
+<small>GUILTYTHREE</small><h1>Shadow Slave</h1>Soya quli · Veb-novella</section>
+<article>
+<div class=row><b id=who>Mehmon</b><button id=account>Hisobga kirish</button></div>
+<div id=panel hidden>
+<p id=scope></p>
+<div id=signup><input id=username maxlength=32 placeholder="Ismingiz"><button id=create>Hisob yaratish</button>
+<input id=secret type=password placeholder="Mavjud hisobning maxfiy kodi" autocomplete=off><button id=login>Kirish</button></div>
+<div id=member hidden><p>Maxfiy kodni saqlab qo‘ying. U bilan hisobga qayta kirasiz. Uni hech kimga bermang.</p><input id=token type=password readonly><button id=show>Kodni ko‘rsatish</button> <button id=logout>Chiqish</button></div>
+</div>
+<small id=sync role=status></small>
+<div class=row style="margin:18px 0 0"><span id=place style="flex:1 1 240px"></span><button id=resume class=on hidden>▶ Davom etish</button></div>
+</article><article>
+<input id=search type=search placeholder="3268 bob ichidan nomi yoki raqami bo‘yicha qidiring" style="margin-top:0">
+<div id=hits style="max-height:240px;overflow:auto"></div>
+<div class=row><b>Bob tanlash</b><a href="https://novelfull.com/shadow-slave.html?page=2" target="_blank" rel="noopener">NovelFull ↗</a></div>
+<div class=row style="margin:16px 0"><select id=pages aria-label="Sahifa"></select><select style="flex:1 1 260px;min-width:0;max-width:100%" id=chap aria-label="Bob"></select></div>
+<div class=row><div><button id=backch>‹ Oldingi</button> <button id=forwardch>Keyingi ›</button></div><div><input style="width:105px;margin:0" id=num type=number min=1 placeholder="Bob №" aria-label="Bob raqami"> <button class=on id=opench>Bobni ochish</button></div></div>
+<p id=info role=status style="color:#cebaff">Ro‘yxat yuklanmoqda…</p>
+<hr style="border:0;border-top:1px solid #343546;margin:20px 0"><div class=row><b>Bob matni</b><div><button id=demo>Namuna</button> <button id=file>↑ TXT ochish</button><input type=file id=upload accept=".txt" hidden></div></div>
+<details id=links hidden><summary>Boshqa havoladan olish</summary><input id=url placeholder="https://…  Ochiq bob havolasi"><button id=fetchbtn>Bobni olish</button></details>
+<textarea id=src placeholder="Inglizcha bobni shu yerga joylang…"></textarea>
+<div class=row><select id=lang aria-label="Matn tili"><option value=en>Inglizcha → O‘zbekcha</option><option value=uz>O‘zbekcha matn</option></select><div><button id=Sardor class=on>Sardor</button> <button id=Madina>Madina</button></div><select id=rate aria-label="Tezlik"><option>0.8</option><option selected value=1>1×</option><option>1.25</option><option>1.5</option><option>2</option></select></div>
+<div class=row style="margin-top:14px">
+<label>Rejim <select id=mode><option value=plain>Oddiy</option><option value=book>Audiokitob</option><option value=scene>Kinematik</option></select></label>
+<label style="display:flex;align-items:center;gap:10px">Ovoz <input id=volume type=range min=0 max=100 style="width:115px;padding:0;accent-color:#c3a6ff"></label></div>
+<small id=hint></small>
+<div><label><input id=ahead type=checkbox style="width:auto;accent-color:#c3a6ff"> Keyingi bob boshini oldindan tayyorlash</label></div>
+<small>≈ taxminiy davomiylik. </small>
+<div id=statusline role=status></div><div class=row><small id=elapsed>0:00</small><small id=duration>—:—</small></div>
+<input id=bar type=range min=0 max=1 value=0 step=0.1 disabled aria-label="Bob vaqti" style="accent-color:#c3a6ff;padding:0;margin:8px 0">
+
+<footer><button id=prev title="15 soniya orqaga">↶ 15 s</button><button id=play>▶ Tinglash</button><button id=next title="15 soniya oldinga">15 s ↷</button><button id=translate>Tarjima qilish</button></footer>
+<details id=out><summary>O‘zbekcha tarjima</summary><div id=result></div></details></article>
+<small>Oxirgi matn va tinglangan vaqt shu brauzerda saqlanadi. Tarjima uchun matn Google’ga, ovoz uchun Microsoft’ga yuboriladi. Foydalanishga ruxsatingiz bor matnni kiriting.</small>
+<script>
+const $=id=>document.getElementById(id),local=location.hostname==='127.0.0.1',say=t=>$('statusline').textContent=t,S=window.speechSynthesis
+
+let mp3=local
+let key=localStorage.soyaKey||'',profile=null,mark=JSON.parse(localStorage.bookmark||'null'),offset=0,queue=Promise.resolve(),ready=!key
+let saved=JSON.parse(localStorage.soya||'{}'),voice=saved.voice||'Sardor',i=saved.i||0,parts=[],tr=[],epoch=0,active=false,a=new Audio(),utter
+$('src').value=saved.text||'';$('lang').value=saved.lang||'en';$('links').hidden=!local
+function save(){localStorage.soya=JSON.stringify({voice,i,text:$('src').value,lang:$('lang').value});for(let v of ['Sardor','Madina'])$(v).classList.toggle('on',voice===v)}
+function stop(){loading=false;epoch++;active=false;a.pause();S?.cancel();$('play').textContent='▶ Tinglash'}
+function splitText(text){
+ const list=[]
+ let s=text.trim()
+ while(s){
+  const limit=list.length===0?160:list.length===1?310:550
+  let k=s.length
+  if(k>limit){
+   const x=s.slice(0,limit)
+   k=x.lastIndexOf('\n')+1
+   if(k<limit*.45)k=Array.from(x.matchAll(/[.!?…]["»”]?\s/g)).at(-1)?.index+1
+   if(!k||k<limit*.3)k=x.lastIndexOf(' ')
+   if(k<1)k=limit
+   if(/["»”]/.test(s[k])&&/[.!?…]/.test(s[k-1]))k++
+  }
+  list.push(s.slice(0,k).trim());s=s.slice(k).trim()
+ }
+ return list
+}
+function reset(n=0){stop();clearTrack();offset=0;i=n;tr=[];parts=[];parts=splitText($('src').value);$('result').textContent='';save();say(parts.length? 'Bob tinglashga tayyor':'Boshlash uchun matn kiriting yoki namunani tanlang.')}
+$('src').oninput=$('lang').onchange=()=>reset()
+$('demo').onclick=()=>{$('src').value='The moon rose above the silent mountains. A young traveler opened his eyes and listened to the wind. Somewhere in the darkness, a bell rang twice.';$('lang').value='en';reset()}
+$('file').onclick=()=>$('upload').click()
+$('upload').onchange=async e=>{$('src').value=await e.target.files[0].text();reset()}
+async function post(path,data){
+ if(path==='account'){
+  const k='reader:'+data.key
+  if(data.op!=='load')localStorage.setItem(k,JSON.stringify(data.data))
+  const saved=localStorage.getItem(k)
+  if(!saved)throw Error()
+  return new Response(saved)
+ }
+ let r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error();return r}
+$('fetchbtn').onclick=async()=>{stop();say('Bob yuklanmoqda…');try{$('src').value=await(await post('chapter',{url:$('url').value})).text();$('lang').value='en';reset()}catch{say('Bob ochilmadi. Matnni qo‘lda joylang.')}}
+const translations=new Map()
+async function translate(t){
+ if(translations.has(t))return translations.get(t)
+ const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=uz&dt=t&q='+encodeURIComponent(t),{signal:AbortSignal.timeout(15000)})
+ const result=(await r.json())[0].map(x=>x[0]).join('')
+ if(!result)throw Error()
+ translations.set(t,result)
+ if(translations.size>80)translations.delete(translations.keys().next().value)
+ return result
+}
+async function get(n,id){if(tr[n])return tr[n];let t=parts[n];if($('lang').value==='en')t=await translate(t);if(epoch===id){tr[n]=t;$('result').textContent=tr.filter(Boolean).join('\n\n')}return t}
+
+let track='',duration=0,loading=false,spoken=0,cacheAudio=new Map(),lastTick=0
+function fmt(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function draw(){
+ $('elapsed').textContent=fmt(offset)
+ $('duration').textContent=duration?(mp3&&segments.every(x=>x.known)?'':'≈ ')+fmt(duration):'—:—'
+ $('bar').max=duration||1;$('bar').value=offset
+ $('bar').disabled=$('prev').disabled=$('next').disabled=!duration
+}
+function clearTrack(){
+ anchor=null;generation++;pending.clear();segments=[];base=0;loading=false;track='';duration=0;offset=0;cacheAudio.clear()
+ a.onended=null;a.ontimeupdate=null
+ if(a.src)URL.revokeObjectURL(a.src)
+ a.removeAttribute('src');a.load();draw()
+}
+async function parallel(count,fn,id,label){
+ let next=0,finished=0
+ async function worker(){
+  while(next<count&&epoch===id){
+   const n=next++
+   for(let k=0;k<3;k++){
+    try{await fn(n);break}catch(e){if(k===2||epoch!==id)throw e;await new Promise(resolve=>setTimeout(resolve,900*(k+1)))}
+   }
+   if(epoch===id)say(label+' · '+Math.round(++finished*100/count)+'%')
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(3,count)},worker))
+ if(epoch!==id)throw Error()
+}
+async function translateAll(id){
+ await parallel(parts.length,n=>get(n,id),id,'Tarjima qilinmoqda')
+ return tr.join('\n\n')
+}
+$('translate').onclick=async()=>{
+ $('out').open=true
+ if(active&&mp3){const id=epoch;try{for(let n=0;n<parts.length&&epoch===id;n++)await get(n,id)}catch{say('Tarjima to‘liq olinmadi.')}return}
+ if(loading||active||!parts.length)return
+ let id=epoch
+ try{await translateAll(id);if(id===epoch)say('Tarjima tayyor.')}catch{if(id===epoch)say('Tarjima olinmadi. Qayta urinib ko‘ring.')}
+}
+let anchor=null
+let mode=localStorage.soyaMode||'book',mix,output,base=0,segments=[],pending=new Map(),generation=0
+$('mode').value=mode
+if(!local){
+ const help=document.createElement('p')
+ help.textContent='Audiokitob va Kinematik rejimlarida ovoz server orqali tayyorlanadi. Oddiy rejimda brauzerdagi mos ovoz ham ishlatiladi.'
+ $('hint').after(help)
+}
+$('ahead').checked=localStorage.soyaAhead!=='off'
+$('volume').value=localStorage.soyaVolume||'90'
+function volume(){
+ a.volume=+$('volume').value/100
+ localStorage.soyaVolume=$('volume').value
+}
+volume()
+$('volume').oninput=volume
+function setupSound(){
+ if(!window.AudioContext)return
+ try{
+  if(!mix){
+   mix=new AudioContext()
+   const src=mix.createMediaElementSource(a),eq=mix.createBiquadFilter(),comp=mix.createDynamicsCompressor()
+   eq.type='peaking';eq.frequency.value=2400;eq.Q.value=.8;eq.gain.value=2
+   comp.threshold.value=-18;comp.ratio.value=3;comp.knee.value=12
+   const dry=mix.createGain(),wet=mix.createGain()
+   src.connect(dry).connect(mix.destination)
+   src.connect(eq).connect(comp).connect(wet).connect(mix.destination)
+   output={dry,wet}
+  }
+  output.dry.gain.value=mode==='plain'?1:0
+  output.wet.gain.value=mode==='plain'?0:1
+  mix.resume()
+ }catch{}
+}
+const names={'Shadow Slave':'Shedou Sleyv','Nightmare Spell':'Naytmer Spell',Sunny:'Sanni',Nephis:'Nefis',Cassie:'Kessi',Weaver:'Viver',Rain:'Reyn',Effie:'Effi',Kai:'Kay',Saint:'Seynt',Jet:'Jet',Mordret:'Mordret'}
+function pronounce(t){
+ for(const [name,value] of Object.entries(names))
+  t=t.replace(new RegExp('\\b'+name+'(?=(?:ning|ni|ga|dan|da|ga ham)?\\b)','g'),value)
+ return t.replace(/([og])['‘’`ʻʼ]/gi,'$1‘').replace(/\.{3,}/g,'…')
+   .replace(/([^.!?…\s])\s*\n\s*\n/g,'$1.\n\n').trim()
+}
+function scriptFor(t){
+ if(mode==='plain')return [{text:t,voice,rate:0,pitch:0}]
+ const lines=[]
+ function add(text,v=voice,rate=-3,pitch=0){
+  text=pronounce(text)
+  if(!text||/^[.,!?…]+$/.test(text))return
+  const last=lines.at(-1)
+  if(last&&last.voice===v&&last.rate===rate&&last.pitch===pitch)last.text+='\n\n'+text
+  else lines.push({text,voice:v,rate,pitch})
+ }
+ if(mode==='book')add(t)
+ else for(const line of t.split(/\n+/).map(x=>x.trim()).filter(Boolean)){
+  if(/^\[.*\]$/.test(line)){add(line.slice(1,-1),voice,-9,-9);continue}
+  const quote=line.match(/["“«]([^"”»]+)["”»]/)||line.match(/^[—–-]\s*(.+?)(?=\s+[—–-]\s+|$)/)
+  const thought=/o[‘’'ʻ]yladi|ichida dedi|xayolidan/.test(line)
+  if(!quote){if(thought)add(line,voice,-9,-3);else add(line);continue}
+  const before=line.slice(0,quote.index),after=line.slice(quote.index+quote[0].length)
+  const tag=(before+' '+after).replace(/[—–,:-]/g,' ')
+  const who=tag.match(/\b(Nephis|Nefis|Cassie|Kessi|Effie|Effi|Rain|Reyn|Jet|Sunny|Sanni|Kai|Kay|Mordret)\s+(?:deb\s+)?(?:dedi|so[‘’'ʻ]radi|javob berdi|pichirladi|qichqirdi|o[‘’'ʻ]yladi)|\b(?:dedi|so[‘’'ʻ]radi|pichirladi|qichqirdi)\s+(Nephis|Nefis|Cassie|Kessi|Effie|Effi|Rain|Reyn|Jet|Sunny|Sanni|Kai|Kay|Mordret)\b/)
+  const person=who?.[1]||who?.[2]
+  const female=/^(Nephis|Nefis|Cassie|Kessi|Effie|Effi|Rain|Reyn|Jet)$/.test(person)
+  const speaker=person?(female?'Madina':'Sardor'):voice
+  const quiet=thought||tag.includes('pichirladi')
+  const pitch={Sunny:-3,Sanni:-3,Nephis:-2,Nefis:-2,Cassie:3,Kessi:3,Mordret:-6,Rain:4,Reyn:4}[person]||0
+  add(before.replace(/[—–,: -]+$/,''))
+  add(quote[1],speaker,quiet?-10:quote[1].includes('!')?4:-2,quiet?pitch-3:pitch)
+  add(after.replace(/^[—–,: -]+/,''))
+ }
+ return lines.length?lines:[{text:t,voice}]
+}
+function estimate(t){return Math.max(1,t.trim().split(/\s+/).length/2.45)}
+function initSegments(){
+ if(segments.length)return
+ segments=parts.map(t=>({len:estimate(t),known:false}))
+ if(mark&&!mark.end&&mark.path===localStorage.current&&mark.mode===mode&&mark.voice===voice&&mark.lengths?.length===parts.length){
+  mark.lengths.forEach((n,j)=>{if(n>0)segments[j]={len:n,known:true}})
+ }
+ duration=sum(segments.length)
+ if(i>0){offset=sum(i);i=0;save()}
+}
+function sum(n){return segments.slice(0,n).reduce((s,x)=>s+x.len,0)}
+function locate(t){
+ let n=0
+ while(n<segments.length-1&&t>=segments[n].len)t-=segments[n++].len
+ return [n,Math.max(0,t)]
+}
+async function makeBlob(t,gen){
+ const pieces=[],requests=scriptFor(t)
+ let cursor=0
+ async function worker(){
+ while(cursor<requests.length){
+  const index=cursor++,request=requests[index]
+  if(gen!==generation)throw Error()
+  let b
+  for(let retry=0;retry<2;retry++){
+   try{
+    b=await(await post('audio',request)).blob()
+    if(!b.size)throw Error()
+    break
+   }catch(e){if(retry||gen!==generation)throw e;await new Promise(done=>setTimeout(done,2000));if(gen!==generation)throw e}
+  }
+  pieces[index]=b
+ }
+ }
+ if(local)await Promise.all([worker(),worker()]);else await worker()
+ return new Blob(pieces,{type:'audio/mpeg'})
+}
+function loadPart(n,id){
+ if(cacheAudio.has(n))return Promise.resolve(cacheAudio.get(n))
+ if(pending.has(n))return pending.get(n)
+ const gen=generation
+ const job=(async()=>{
+  const t=await get(n,id)
+  if(gen!==generation)throw Error()
+  const blob=await makeBlob(t,gen)
+  if(gen!==generation)throw Error()
+  cacheAudio.set(n,blob)
+  if(cacheAudio.size>4)cacheAudio.delete(cacheAudio.keys().next().value)
+  return blob
+ })().finally(()=>{if(gen===generation)pending.delete(n)})
+ pending.set(n,job)
+ return job
+}
+async function preloadNext(id){
+ if(!$('ahead').checked||!localStorage.current||id!==epoch)return
+ const idx=all.findIndex(x=>x.path===localStorage.current)
+ if(idx<0||!all[idx+1])return
+ const doc=await novel(all[idx+1].path)
+ if(id!==epoch)return
+ const first=splitText(chapterText(doc))[0]
+ if(!first)return
+ const t=await translate(first)
+ if(id===epoch&&$('ahead').checked)await makeBlob(t,generation)
+}
+async function playPart(n,within,id,fraction=null){
+ if(id!==epoch)return
+ loading=true;$('play').textContent='Bekor qilish'
+ if(!cacheAudio.has(n))say('Audio tayyorlanmoqda · '+(n+1)+' / '+parts.length)
+ const blob=await loadPart(n,id)
+ if(id!==epoch)return
+ if(a.src)URL.revokeObjectURL(a.src)
+ await new Promise((ok,fail)=>{a.onloadedmetadata=ok;a.onerror=fail;a.src=URL.createObjectURL(blob)})
+ if(id!==epoch)return
+ if(!Number.isFinite(a.duration)||!a.duration)throw Error()
+ segments[n]={len:a.duration,known:true}
+ duration=sum(parts.length);base=sum(n)
+ a.playbackRate=+$('rate').value
+ if(fraction!==null)within=a.duration*fraction
+ anchor=null
+ a.currentTime=Math.min(within,Math.max(0,a.duration-.15))
+ tick(base+a.currentTime)
+ a.ontimeupdate=()=>{if(id===epoch&&!a.paused)tick(base+a.currentTime)}
+ a.onended=()=>{
+  if(id!==epoch)return
+  if(n+1===parts.length)return finish(id)
+  offset=base+a.duration
+  setTimeout(()=>playPart(n+1,0,id).catch(()=>failed(id)),mode==='plain'?0:120)
+ }
+ await a.play()
+ if(id!==epoch)return
+ loading=false;$('play').textContent='Ⅱ Pauza'
+ say('Tinglanmoqda · '+$('mode').selectedOptions[0].text+' · '+(n+1)+' / '+parts.length)
+ record()
+ if(n+1<parts.length)loadPart(n+1,id).catch(()=>{})
+ else preloadNext(id).catch(()=>{})
+}
+function failed(id){
+ if(id===epoch){stop();say('Tarjima yoki audio olinmadi. Ulanishni tekshirib, davom eting.')}
+}
+function prepare(){
+ initSegments()
+ draw()
+ return anchor||locate(offset)
+}
+
+function changeTrack(){
+ const pos=offset,playing=active
+ let point=anchor
+ if(!point&&segments.length){
+  const [n,within]=locate(pos)
+  point=[n,within,within/segments[n].len]
+ }
+ stop();clearTrack();offset=pos;anchor=point
+ return playing
+}
+function hint(){
+ $('hint').textContent={plain:'Asl talaffuz va tezlik.',book:'Ismlar talaffuzi, sokinroq o‘qish va ovozga yengil ishlov.',scene:'Dialoglar uchun ikki ovoz. So‘zlovchi matndan taxmin qilinadi. Ko‘proq internet so‘rovi talab etiladi.'}[mode]
+}
+$('ahead').onchange=()=>localStorage.soyaAhead=$('ahead').checked?'on':'off'
+$('mode').onchange=()=>{
+ const playing=changeTrack();mode=$('mode').value;localStorage.soyaMode=mode;hint()
+ if(playing)start();else say($('mode').selectedOptions[0].text+' tanlandi.')
+}
+hint();reset(i)
+function tick(seconds){
+ offset=seconds;draw()
+ if(Math.abs(offset-lastTick)>=5){lastTick=offset;record()}
+}
+function finish(id){
+ if(id!==epoch)return
+ offset=duration;draw();record(true);stop();offset=0;say('Bob tugadi.')
+}
+async function run(id){
+ try{
+  mp3=local||mode!=='plain'||!S?.getVoices().some(v=>v.name.includes(voice))
+  if(mp3){
+   setupSound()
+   return await playPart(...prepare().slice(0,2),id,anchor?.[2]??null)
+  }else{
+   await translateAll(id)
+   if(id!==epoch)return
+   duration=estimate(tr.join(' '));draw();loading=false
+   const text=tr.join('\n\n')
+   spoken=Math.max(0,text.lastIndexOf(' ',Math.floor(text.length*offset/duration)))
+   utter=new SpeechSynthesisUtterance(text.slice(spoken))
+   utter.voice=S.getVoices().find(v=>v.name.includes(voice));utter.lang='uz-UZ';utter.rate=+$('rate').value
+   utter.onboundary=e=>{if(id===epoch)tick(duration*(spoken+e.charIndex)/text.length)}
+   utter.onend=()=>finish(id)
+   utter.onerror=()=>{if(id===epoch){stop();say('Ovoz to‘xtadi. Qayta urinib ko‘ring.')}}
+   S.resume();S.speak(utter)
+  }
+  if(epoch===id){$('play').textContent='Ⅱ Pauza';say('Tinglanmoqda · '+voice);record()}
+ }catch{if(id===epoch){loading=false;stop();say(tr.filter(Boolean).length<parts.length?'Tarjima olinmadi. Qayta urinib ko‘ring.':'Audio tayyorlanmadi. Ulanishni tekshiring yoki Oddiy rejimni tanlang.')}}
+}
+function start(){stop();if(!parts.length)return reset();active=true;loading=true;$('play').textContent='Bekor qilish';run(epoch)}
+$('play').onclick=()=>{
+ if(!active)return start()
+ if(loading){loading=false;stop();say('Tayyorlash bekor qilindi.');return}
+ if(mp3&&!a.ended&&a.readyState)offset=base+a.currentTime
+ stop();record();$('play').textContent='▶ Davom etish';say('Pauza · '+voice)
+}
+function seek(t){
+ if(!duration)return
+ anchor=null
+ offset=Math.min(duration-.1,Math.max(0,t));draw();record()
+ if(active)start()
+}
+$('bar').onchange=e=>seek(+e.target.value)
+$('prev').onclick=()=>seek(offset-15)
+$('next').onclick=()=>seek(offset+15)
+for(let v of ['Sardor','Madina'])$(v).onclick=()=>{
+ if(v===voice)return
+ const playing=changeTrack();voice=v;save();draw()
+ if(playing)start();else say(v+' tanlandi.')
+}
+$('rate').onchange=()=>{a.playbackRate=+$('rate').value;if(active&&!mp3)start();record()}
+const pages=$('pages'),chap=$('chap'),num=$('num'),info=$('info'),cache=new Map()
+let last=66,seq=0,pg=Number(localStorage.page)||1,all=[]
+function menu(){
+ pages.replaceChildren()
+ for(let j=1;j<=last;j++)pages.add(new Option(((j-1)*50+1)+' – '+Math.min(j*50,all.length),j))
+ pages.value=pg
+}
+async function novel(path){
+ const route='/novel?path='+encodeURIComponent(path)
+ const r=await fetch(route,{signal:AbortSignal.timeout(22000)})
+ if(r.ok){
+  const tpl=document.createElement('template')
+  tpl.innerHTML=await r.text()
+  if(tpl.content.querySelector('#chapter-content p,.list-chapter a'))return tpl.content
+ }
+ throw Error('source')
+}
+async function list(page,want,open=false){
+ const ticket=++seq
+ info.textContent='Boblar yuklanmoqda…'
+ try{
+ let rows=cache.get(page)
+ if(!rows){
+ const doc=await novel('/shadow-slave.html'+(page===1?'':'?page='+page))
+ const nums=Array.from(doc.querySelectorAll('.pagination a'),a=>Number(new URL(a.getAttribute('href'),'https://novelfull.com').searchParams.get('page'))||1)
+ last=Math.max(last,...nums)
+ rows=Array.from(doc.querySelectorAll('.list-chapter a'),a=>({path:a.getAttribute('href'),title:a.textContent.trim()}))
+ if(!rows.length)throw Error()
+ cache.set(page,rows)
+ }
+ if(ticket!==seq)return
+ pg=page;menu();chap.replaceChildren()
+ rows.forEach(x=>chap.add(new Option(x.title,x.path)))
+ chap.selectedIndex=want==='end'?rows.length-1:Math.max(0,rows.findIndex(x=>x.path===want||Number(x.title.match(/\d+/)?.[0])===want))
+ if(typeof want==='number'&&Number(rows[chap.selectedIndex].title.match(/\d+/)?.[0])!==want){
+ info.textContent='Bu raqamdagi bob topilmadi.';return
+ }
+ num.value=''
+ info.textContent='Tanlang va «Bobni ochish»ni bosing.'
+ if(open)await readChapter(open===true?null:open)
+ else if(localStorage.current===chap.value&&$('src').value)info.textContent=chap.selectedOptions[0].text
+ }catch{if(ticket===seq){menu();info.textContent='Ro‘yxat ochilmadi. Sahifani qayta tanlang yoki NovelFull havolasini oching.'}}
+}
+function chapterText(doc){
+ const box=doc.querySelector('#chapter-content')
+ box.querySelectorAll('script,style,ins,iframe,.ads,button').forEach(e=>e.remove())
+ return Array.from(box.querySelectorAll('p'),p=>p.textContent.trim()).filter(Boolean).join('\n\n')
+}
+async function readChapter(resume=null){
+ if(!chap.value)return list(pg,null,true);if(!ready)return;if(!resume&&mark?.path===chap.value&&!mark.end)resume={...mark,manual:true}
+ const ticket=++seq,path=chap.value,title=chap.selectedOptions[0].text
+ info.textContent='Yuklanmoqda… '+title
+ stop()
+ try{
+ const doc=await novel(path)
+ const body=chapterText(doc)
+ if(body.length<100)throw Error()
+ if(ticket!==seq)return
+ $('src').value=body;$('lang').value='en';reset(resume?.i||0)
+ if(resume?.mode){mode=resume.mode;$('mode').value=mode;hint()}
+ if(i>=parts.length)i=0
+ localStorage.current=path;localStorage.page=pg
+ offset=resume?.offset||0;draw()
+ save();record()
+ if(resume&&!resume.manual)start()
+ info.textContent=title+' · Tayyor'
+ $('play').scrollIntoView({block:'center',behavior:'smooth'})
+ }catch{if(ticket===seq){info.textContent='NovelFull javob bermadi. Matnni qo‘lda joylashingiz mumkin. '
+ const link=document.createElement('a');link.href='https://novelfull.com'+path;link.target='_blank';link.rel='noopener';link.textContent='Bobni NovelFull’da ochish ↗';info.append(link)}}
+}
+pages.onchange=()=>list(+pages.value)
+chap.onchange=()=>{num.value='';readChapter()}
+$('opench').onclick=()=>num.value?Number.isInteger(+num.value)&&+num.value>0&&+num.value<=last*50?list(Math.ceil(+num.value/50),+num.value,true):info.textContent='Bob raqamini tekshiring.':readChapter()
+num.onkeydown=e=>{if(e.key==='Enter')$('opench').click()}
+for(const d of [-1,1])$(d<0?'backch':'forwardch').onclick=()=>{
+ let k=chap.selectedIndex+d
+ if(k>=0&&k<chap.length){chap.selectedIndex=k;chap.onchange()}
+ else if(pg+d>=1&&pg+d<=last)list(pg+d,d<0?'end':null,true)
+ else info.textContent=d<0?'Birinchi bob.':'Oxirgi bob.'
+}
+for(const id of ['src','demo','upload','fetchbtn'])$(id).addEventListener(id==='src'?'input':id==='upload'?'change':'click',()=>{seq++;localStorage.removeItem('current');info.textContent=''})
+
+function render(){
+ $('who').textContent=profile?.name||'Mehmon'
+ $('account').textContent=profile?'Hisobim':'Kirish / Hisob yaratish'
+ $('member').hidden=!profile;$('signup').hidden=!!profile
+ $('token').value=profile?key:''
+ $('resume').hidden=!mark
+ $('place').textContent=mark?mark.title+' · '+(mark.end?'Tugallandi':mark.i?'Saqlangan joy':fmt(mark.offset||0)):'Bobni tanlang. Qayerda to‘xtaganingiz shu yerda ko‘rinadi.'
+ $('resume').textContent=mark?.end?'Keyingi bob ›':'▶ Davom etish'
+}
+function record(end=false){
+ const path=localStorage.current
+ if(!ready||!path||!parts.length||anchor)return
+ const row=all.find(x=>x.path===path)
+ if(!row)return
+ mark={path,title:row.title,mode,lengths:segments.length?segments.map(x=>x.known?+x.len.toFixed(3):0):mark?.path===path?mark.lengths:[],i,total:parts.length,voice,offset,rate:$('rate').value,end}
+ localStorage.bookmark=JSON.stringify(mark);render()
+ if(mark.lengths.length>200)mark.lengths=[]
+ if(!profile||profile.name==='Hisobga ulanib bo‘lmadi')return
+ const data={name:profile.name,mark},k=key
+ $('sync').textContent='Saqlanmoqda…'
+ queue=queue.then(()=>post('account',{op:'save',key:k,data})).then(()=>{$('sync').textContent='Hisobga saqlandi'}).catch(()=>{$('sync').textContent='Faqat shu brauzerda saqlandi. Internetni tekshiring.'})
+}
+
+$('scope').textContent=local?'Bu hisob shu kompyuterda saqlanadi.':'Render versiyasida hisob va tinglangan joy faqat shu brauzerda saqlanadi.'
+$('account').onclick=()=>{$('panel').hidden=!$('panel').hidden;$('token').type='password'}
+$('show').onclick=()=>{$('token').type=$('token').type==='text'?'password':'text'}
+function clearPlayer(){
+ stop();delete localStorage.current;delete localStorage.page;delete localStorage.bookmark
+ $('src').value='';$('url').value='';$('secret').value='';$('username').value='';reset();info.textContent=''
+}
+async function auth(op,k,auto=false){
+ const name=$('username').value.trim()
+ if(op==='new'&&!name){$('sync').textContent='Ismingizni kiriting.';return}
+ ready=false;stop()
+ try{
+ await queue
+ const data=await(await post('account',{op,key:k,data:op==='new'?{name,mark}:undefined})).json()
+ if(op!=='new'&&!auto)clearPlayer()
+ profile=data;key=k;localStorage.soyaKey=k;mark=data.mark||null
+ if(auto&&mark&&localStorage.current===mark.path){i=mark.i;offset=mark.offset}else if(auto&&mark)clearPlayer()
+ if(mark){localStorage.bookmark=JSON.stringify(mark);voice=mark.voice;$('rate').value=mark.rate;save()}
+ $('panel').hidden=op!=='new';$('token').type='password'
+ $('sync').textContent=op==='new'?'Hisob yaratildi. Kirish kodini saqlang.':'Hisobga kirdingiz.'
+ render()
+ }catch{if(auto){profile={name:'Hisobga ulanib bo‘lmadi'};render()}$('sync').textContent='Hisob ochilmadi. Kod yoki ulanishni tekshiring.'}
+ finally{ready=true}
+}
+$('create').onclick=()=>auth('new',crypto.randomUUID().replaceAll('-','')+crypto.randomUUID().replaceAll('-',''))
+$('login').onclick=()=>auth('load',$('secret').value.trim())
+$('logout').onclick=async()=>{stop();await queue;clearPlayer();key='';delete localStorage.soyaKey;profile=mark=null;render();$('sync').textContent='Hisobdan chiqdingiz.';list(1)}
+function jump(n,resume=true){if(n<0||n>=all.length){info.textContent='Bob topilmadi.';return}return list(1+Math.floor(n/50),all[n].path,resume)}
+$('resume').onclick=()=>{if(!mark.end&&localStorage.current===mark.path&&parts.length){i=mark.i;offset=mark.offset;start();return}const n=all.findIndex(x=>x.path===mark.path);if(mark.end&&n===all.length-1){info.textContent='Barcha boblar tugadi.';return}jump(n+(mark.end?1:0),mark.end?true:mark)}
+$('search').oninput=()=>{
+ const q=$('search').value.toLowerCase().trim(),hits=$('hits')
+ hits.replaceChildren()
+ if(!q)return
+ all.forEach((x,n)=>{
+ if(/^\d+$/.test(q)?n+1!==Number(q):!x.title.toLowerCase().includes(q))return
+ const b=document.createElement('button');b.textContent=x.title;b.style='display:block;width:100%;text-align:left;margin-bottom:4px'
+ b.onclick=()=>{hits.replaceChildren();$('search').value='';jump(n)}
+ hits.append(b)
+ })
+ if(!hits.childElementCount)hits.textContent='Bob topilmadi.'
+}
+async function init(){
+ const data=await(await fetch('/catalog')).json()
+ all=data.map(([title,path])=>({title,path}))
+ last=Math.ceil(all.length/50)
+ for(let n=0;n<all.length;n+=50)cache.set(n/50+1,all.slice(n,n+50))
+ if(key)await auth('load',key,true)
+ if(mark&&!mark.end&&mark.path===localStorage.current){if(mark.mode){mode=mark.mode;$('mode').value=mode;hint()}offset=mark.offset||0;i=mark.i||0;draw()}
+ render();await list(pg,localStorage.current)
+ const requested=Number(location.hash.slice(1));if(requested>0&&requested<=all.length&&Number.isInteger(requested)){await jump(requested-1);return}
+ if(mark){const n=all.findIndex(x=>x.path===mark.path);if(n>=0)jump(n,false)}
+ else if(localStorage.current)record()
+}
+init().catch(()=>{info.textContent='Katalog yuklanmadi. Sahifani yangilang.'})
+
+</script></html>

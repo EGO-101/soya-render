@@ -62,6 +62,7 @@ export async function speech(req){
   const reason=['empty','timeout','connection','close'].includes(e.message)?e.message:'transport'
   console.warn('Speech unavailable',reason)
   return new Response(reason,{status:502})
- }finally{clearTimeout(timer);try{socket?.close()}catch{}}
+ }finally{clearTimeout(timer);try{socket?.terminate()}catch{}}
 }
+
 

@@ -33,7 +33,7 @@ export function createServer(expected=hash){
      headers:{Accept:'text/html,application/xhtml+xml','Accept-Language':'en'},
      redirect:'manual',signal:AbortSignal.timeout(15000)
     }).catch(err=>{console.warn('Chapter network',err.cause?.code||err.name);throw err})
-    console.log('Chapter HTTP',r.status)
+    res.setHeader('X-Chapter-Status',String(r.status))
     if(!r.ok)return send(502)
     const html=await r.text()
     return html.includes('chapter-content')?send(200,html):send(502)
@@ -56,3 +56,4 @@ export function createServer(expected=hash){
  })
 }
 if(import.meta.main)createServer().listen(Number(process.env.PORT||10000),'0.0.0.0')
+
